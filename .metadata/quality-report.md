@@ -1,17 +1,17 @@
 # SPFx sample metadata quality report
 
-Collected: 2026-11-07T14:16:10.356Z. Audited: 2026-11-07T16:08:15.848Z.
+Collected: 2026-12-18T10:34:54.574Z. Audited: 2026-12-18T11:26:47.227Z.
 
 This is a metadata/content audit, not a sample build or a visual review. Older SPFx versions are not defects.
 Errors and warnings are retained; parseable records are not silently discarded or deduplicated.
 
 | Repository | Commit | Folders | Metadata files | Records | Missing metadata | Errors | Warnings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| pnp/sp-dev-fx-webparts | 52e10a165aeaaacd73bd25ebdf0028d047843dc7 | 475 | 475 | 495 | 0 | 32 | 605 |
-| pnp/sp-dev-fx-extensions | b3df920173cd6ad726b11367d754d1d846034252 | 148 | 147 | 147 | 0 | 6 | 282 |
-| pnp/spfx-copilot-components | 7d9b4c0f7da67cfe54dc60be3da371ada2c2c81e | 47 | 47 | 47 | 0 | 0 | 0 |
+| pnp/sp-dev-fx-webparts | e0c3c89749c7fb11a3b4f43380c7cbe9fc4db661 | 483 | 483 | 503 | 0 | 34 | 618 |
+| pnp/sp-dev-fx-extensions | 2b328e1bea93bbfea29fadb35c97d3df397feeda | 148 | 147 | 147 | 0 | 6 | 282 |
+| pnp/spfx-copilot-components | 9bd22afd1d040dd49058c0e501651cfd28748758 | 56 | 56 | 56 | 0 | 0 | 0 |
 | pnp/spfx-reference-scenarios | 746c2fcb69cec30e7a9182ed7dd99c09bb02a83f | 21 | 21 | 21 | 0 | 2 | 14 |
-| pnp/sp-dev-fx-aces | 714a3eb9a0cb53a4c3973d10ad8f3c2608fca624 | 86 | 84 | 84 | 1 | 67 | 197 |
+| pnp/sp-dev-fx-aces | 1ff6c57daacd1c8b78bc4a5a79ddab9342585ef6 | 86 | 84 | 84 | 1 | 67 | 197 |
 
 ## Reviewed coverage exclusions
 
@@ -29,19 +29,19 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 | error | asset.missing | 36 |
 | error | date.order | 1 |
 | error | metadata.missing | 1 |
-| error | preview.missing | 6 |
+| error | preview.missing | 7 |
 | error | url.source-mismatch | 1 |
 | error | version.invalid | 1 |
-| error | version.package-mismatch | 58 |
+| error | version.package-mismatch | 59 |
 | warning | author.account-format | 1 |
 | warning | component.unclassified | 4 |
 | warning | component.unverified | 25 |
-| warning | download.missing | 240 |
+| warning | download.missing | 241 |
 | warning | metadata.duplicate-key | 18 |
 | warning | metadata.location | 3 |
 | warning | name.duplicate | 3 |
-| warning | preview.alt-generic | 580 |
-| warning | preview.duplicate-order | 36 |
+| warning | preview.alt-generic | 590 |
+| warning | preview.duplicate-order | 38 |
 | warning | technology.missing | 7 |
 | warning | text.whitespace | 6 |
 | warning | url.duplicate | 20 |
@@ -54,24 +54,24 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 ### family
 
 - Adaptive Card Extensions: 84
-- Copilot components: 47
+- Copilot components: 56
 - Extensions: 147
 - Reference scenarios: 21
-- Web parts: 495
+- Web parts: 503
 
 ### componentTypes
 
 - Adaptive Card Extension: 105
 - Application customizer: 75
-- Copilot component: 47
+- Copilot component: 56
 - Extension (unclassified): 4
 - Field customizer: 15
 - Form customizer: 5
 - Library component: 4
 - ListView command set: 56
 - Reference scenario: 21
-- Teams tab: 229
-- Web part: 508
+- Teams tab: 238
+- Web part: 519
 
 ### technology
 
@@ -80,25 +80,25 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 - jQuery: 7
 - Knockout: 3
 - Other: 2
-- React: 691
+- React: 708
 - TypeScript: 23
 - Vue.js: 2
 
 ### products
 
 - AzureAD: 5
-- Copilot: 23
+- Copilot: 25
 - Get Subscriptions: 1
-- Microsoft Copilot: 24
+- Microsoft Copilot: 31
 - Microsoft Graph: 9
 - Microsoft Planner: 1
-- Microsoft Teams: 15
+- Microsoft Teams: 16
 - Office: 14
 - Power Virtual Agents: 1
-- SharePoint: 793
+- SharePoint: 810
 - SharePoint Online: 1
 - Subscriptions: 1
-- Teams: 7
+- Teams: 8
 - Update Subscriptions: 1
 - Viva: 103
 - WebHooks: 1
@@ -106,7 +106,7 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 ### framework
 
 - Bot Framework: 2
-- SharePoint Framework: 792
+- SharePoint Framework: 809
 
 ### spfxVersionGroup
 
@@ -120,8 +120,8 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 - 1.7: 17
 - 1.8: 24
 - 1.9: 22
-- 1.10: 67
-- 1.11: 42
+- 1.10: 66
+- 1.11: 40
 - 1.12: 27
 - 1.13: 47
 - 1.14: 28
@@ -130,17 +130,17 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 - 1.17: 22
 - 1.18: 39
 - 1.19: 6
-- 1.20: 88
-- 1.21: 88
-- 1.22: 26
-- 1.23: 25
-- 1.24: 48
+- 1.20: 87
+- 1.21: 89
+- 1.22: 23
+- 1.23: 30
+- 1.24: 66
 
 ## Link verification boundary
 
 HTTPS syntax plus exact, case-sensitive repository-tree asset existence/size. No external HTTP reachability or image decoding checks.
-Verified repository asset references: 1900.
-Unique external URLs not probed: 204. See [machine report](./quality-report.json).
+Verified repository asset references: 1969.
+Unique external URLs not probed: 214. See [machine report](./quality-report.json).
 
 ## Remediation backlog
 
@@ -884,6 +884,9 @@ Unique external URLs not probed: 204. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-copilot-html-app-integrator/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-copilot-html-app-integrator/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-copilot-html-app-integrator/assets/sample.json | 0 | thumbnails[3].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-copilot-oversharing-readiness/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-copilot-oversharing-readiness/assets/sample.json | 0 | thumbnails[1].order | preview.duplicate-order | Preview order is duplicated. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-copilot-oversharing-readiness/assets/sample.json | 0 | thumbnails[2].order | preview.duplicate-order | Preview order is duplicated. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-copilot-prompt-gallery/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-copilot-retrieval-api/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-copilot-retrieval-api/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
@@ -1057,6 +1060,7 @@ Unique external URLs not probed: 204. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-legallens/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-legallens/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-legallens/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| error | pnp/sp-dev-fx-webparts/samples/react-library-quick-links/assets/sample.json | 0 | thumbnails | preview.missing | At least one image preview is required. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-links/assets/sample.json | 0 | gallery.componentTypes | component.unverified | Repository-family fallback used; no classifiable component manifest found. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-links/assets/sample.json | 0 | metadata.SPFX-VERSION | version.patch-unspecified | Legacy major.minor version accepted for filtering; supply a patch version for reproducibility. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-links/assets/sample.json | 0 | metadata.SPFX-VERSION | version.unverified | No comparable SPFx package dependency found. |
@@ -1092,6 +1096,9 @@ Unique external URLs not probed: 204. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-modern-birthdays/assets/sample.json | 1 | url | url.duplicate | Also used by pnp/sp-dev-fx-webparts/samples/react-modern-birthdays/assets/sample.json#0; records remain namespaced, not silently deduplicated. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-modern-calendar/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-modern-carousel/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-modern-charts/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-modern-charts/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-modern-charts/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-modern-link-presenter/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-modern-link-presenter/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-msal-msgraph/assets/sample.json | 0 | metadata.SPFX-VERSION | version.range | Package ranges cannot prove the installed SPFx version. |
@@ -1133,6 +1140,7 @@ Unique external URLs not probed: 204. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-okr-tracker/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-openai-devops/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-openai-summarise-page-content/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-org-chart/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-organisationchart/assets/sample.json | 0 | metadata.SPFX-VERSION | version.range | Package ranges cannot prove the installed SPFx version. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-organization-chart/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-organization-chart/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
@@ -1239,6 +1247,7 @@ Unique external URLs not probed: 204. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-securitygrid/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-settings-approot/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-side-panel/assets/sample.json | 0 | metadata.SPFX-VERSION | version.range | Package ranges cannot prove the installed SPFx version. |
+| error | pnp/sp-dev-fx-webparts/samples/react-site-content/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.24.1. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-site-content/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | error | pnp/sp-dev-fx-webparts/samples/react-site-content/assets/sample.json | 0 | thumbnails[0].url | asset.missing | Asset not found in collected repository tree: samples/react-site-content/assets/SiteContentWebpart.png |
 | warning | pnp/sp-dev-fx-webparts/samples/react-site-information/assets/sample.json | 0 | gallery.componentTypes | component.unverified | Repository-family fallback used; no classifiable component manifest found. |
@@ -1312,6 +1321,12 @@ Unique external URLs not probed: 204. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-uieditor/assets/sample.json | 0 | thumbnails[4].order | preview.duplicate-order | Preview order is duplicated. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-use-reducer-hook/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-use-reducer-hook/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-user-provisioning-center/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-user-provisioning-center/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-user-provisioning-center/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-user-provisioning-center/assets/sample.json | 0 | thumbnails[3].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-user-provisioning-center/assets/sample.json | 0 | thumbnails[4].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-user-provisioning-center/assets/sample.json | 0 | thumbnails[5].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-video-banner/assets/sample.json | 0 | shortDescription | text.whitespace | Trim leading and trailing whitespace. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-videolibrary/assets/sample.json | 0 | metadata.SPFX-VERSION | version.range | Package ranges cannot prove the installed SPFx version. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-weather-information/assets/sample.json | 0 | gallery.componentTypes | component.unverified | Repository-family fallback used; no classifiable component manifest found. |

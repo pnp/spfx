@@ -52,7 +52,14 @@ export async function audit({ updateBaseline = false } = {}) {
   if (process.env.GITHUB_STEP_SUMMARY) {
     await writeFile(process.env.GITHUB_STEP_SUMMARY, reportMarkdown({ ...report, issues: [] }), { flag: 'a' });
   }
-  if (newErrors.length) throw new Error(`${newErrors.length} new metadata errors. Review .metadata/quality-report.md; do not silently refresh the baseline.`);
+  if (newErrors.length) {
+    for (const issue of newErrors.slice(0, 20)) {
+      console.error('New metadata error:', JSON.stringify({
+        repository: issue.repository, path: issue.path, index: issue.index, field: issue.field, code: issue.code,
+      }));
+    }
+    throw new Error(`${newErrors.length} new metadata errors. Review .metadata/quality-report.md; do not silently refresh the baseline.`);
+  }
   return report;
 }
 
