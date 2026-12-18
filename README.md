@@ -141,6 +141,13 @@ The [gallery workflow](./.github/workflows/refresh-metadata.yml) runs daily at
 **Collect -> audit -> unit tests -> type check -> build -> browser/accessibility
 tests -> upload Pages artifact -> deploy.**
 
+Both jobs use Ubuntu. CI generates the catalog once in `npm test` (`pretest`),
+then checks and builds that same catalog with Astro. Only the Chromium headless
+shell is needed for the desktop and mobile tests. Preview caches are keyed by
+content so unchanged images do not require a new archive on each successful run.
+For failed audits, the log identifies the first 20 new errors; download the
+`spfx-sample-metadata` artifact for the full report and source snapshot.
+
 Pull requests validate but do not deploy. Only the separate `github-pages`
 deployment job receives Pages/OIDC write permissions. A failed collection,
 quality gate or build cannot replace the last successful deployment.

@@ -57,29 +57,37 @@ jobs:
           cache: npm
       - name: Use the supported npm peer resolver
         run: npm install --global npm@11.21.1
-      - run: npm ci
-      - name: Restore optimized preview cache
-        uses: actions/cache@v4
-        with:
-          path: .cache/gallery-previews
-          key: ${{ runner.os }}-gallery-previews-v1-${{ github.run_id }}
-          restore-keys: ${{ runner.os }}-gallery-previews-v1-
+      - run: npm ci --no-fund
       - name: Collect all source repositories
         run: npm run samples:collect
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Audit metadata against the reviewed baseline
         run: npm run samples:audit
-      - name: Test metadata, catalog and discovery
+      - name: Restore optimized preview cache
+        id: previews
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/gallery-previews
+          key: ${{ runner.os }}-gallery-previews-v1-${{ github.run_id }}
+          restore-keys: ${{ runner.os }}-gallery-previews-v1-
+      - name: Generate catalog and test metadata, catalog and discovery
         run: npm test
+      # npm test runs catalog:generate via pretest. Check and publish those exact files.
       - name: Check the typed Astro site
-        run: npm run check
+        run: npm exec -- astro check
       - name: Build the static gallery
-        run: npm run build
+        run: npm exec -- astro build
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Validate desktop, mobile, themes and accessibility
         run: npm run test:e2e
+      - name: Save optimized previews only when their contents change
+        if: github.event_name != 'pull_request' && steps.previews.outputs.cache-matched-key != format('{0}-gallery-previews-v1-{1}', runner.os, hashFiles('.cache/gallery-previews/**'))
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/gallery-previews
+          key: ${{ runner.os }}-gallery-previews-v1-${{ hashFiles('.cache/gallery-previews/**') }}
       - name: Upload the verified Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

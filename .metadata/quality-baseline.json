@@ -1,18 +1,18 @@
 {
   "formatVersion": 1,
-  "approvedAt": "2026-11-06T17:24:46.112Z",
+  "approvedAt": "2026-12-18T11:26:16.399Z",
   "sources": [
     {
       "repository": "pnp/sp-dev-fx-webparts",
-      "commit": "61d6542e0ff5964004fa4dbd001ec52f3f7b495b"
+      "commit": "e0c3c89749c7fb11a3b4f43380c7cbe9fc4db661"
     },
     {
       "repository": "pnp/sp-dev-fx-extensions",
-      "commit": "b3df920173cd6ad726b11367d754d1d846034252"
+      "commit": "2b328e1bea93bbfea29fadb35c97d3df397feeda"
     },
     {
       "repository": "pnp/spfx-copilot-components",
-      "commit": "7d9b4c0f7da67cfe54dc60be3da371ada2c2c81e"
+      "commit": "9bd22afd1d040dd49058c0e501651cfd28748758"
     },
     {
       "repository": "pnp/spfx-reference-scenarios",
@@ -20,7 +20,7 @@
     },
     {
       "repository": "pnp/sp-dev-fx-aces",
-      "commit": "714a3eb9a0cb53a4c3973d10ad8f3c2608fca624"
+      "commit": "1ff6c57daacd1c8b78bc4a5a79ddab9342585ef6"
     }
   ],
   "issues": [
@@ -846,6 +846,22 @@
       "index": 0,
       "field": "thumbnails",
       "code": "preview.missing"
+    },
+    {
+      "fingerprint": "ec5ceabf8e08be3edaa91586ccdc90f1a17967f6bbd9295bbdbf5e84f8b18718",
+      "repository": "pnp/sp-dev-fx-webparts",
+      "path": "samples/react-library-quick-links/assets/sample.json",
+      "index": 0,
+      "field": "thumbnails",
+      "code": "preview.missing"
+    },
+    {
+      "fingerprint": "c3134e2e935c64f35d861b43c08a3c5b058fa843da79094fb747195327551471",
+      "repository": "pnp/sp-dev-fx-webparts",
+      "path": "samples/react-site-content/assets/sample.json",
+      "index": 0,
+      "field": "metadata.SPFX-VERSION",
+      "code": "version.package-mismatch"
     },
     {
       "fingerprint": "2d223831301cfbc937aaa4fe4be16f8d2d1428881c6a3c428d5ec82688c06ef3",
