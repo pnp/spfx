@@ -396,7 +396,7 @@ function experiences(source: Source, types: string[], hosts: string[], products:
   if (copilot) result.push('Copilot');
   if (hosts.some((host) => /^Teams/i.test(host)) || products.some((product) => /^(?:Microsoft )?Teams$/i.test(product))) result.push('Teams');
   if (types.includes('Adaptive Card Extension') || source.family === 'Adaptive Card Extensions') result.push('Connections');
-  const pageComponent = types.some((type) => /^(?:Web part|Application customizer|ListView command set|Field customizer|Form customizer|Extension \(unclassified\))$/i.test(type));
+  const pageComponent = types.some((type) => /^(?:Web part|Single Page Application|Application customizer|ListView command set|Field customizer|Form customizer|Extension \(unclassified\))$/i.test(type));
   const pageHost = hosts.some((host) => /^(?:SharePointWebPart|SharePointFullPage|SharePoint)$/i.test(host));
   if (pageComponent || pageHost) result.push('SharePoint');
   return result;

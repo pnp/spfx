@@ -118,6 +118,59 @@ test('experience and technology combine, survive reload and browser history', as
   await expect(page).toHaveURL(/technology=React/);
 });
 
+test('SPFx SPA samples are discoverable by type and source with working detail pages', async ({
+  page,
+  isMobile,
+  request,
+  baseURL,
+}) => {
+  const catalog = await publishedCatalog(request, baseURL);
+  const samples = catalog.samples.filter(
+    (sample) => sample.repository === 'pnp/spfx-spa-samples',
+  );
+  expect(samples.length).toBeGreaterThan(0);
+  await page.goto('./');
+  if (isMobile) await page.locator('.filter-drawer > summary').click();
+  const spa = page.locator(
+    'input[data-facet="types"][value="Single Page Application"]',
+  );
+  await spa.check();
+  await expect(spa).toBeChecked();
+  await expect(page.locator('#results-count strong')).toHaveText(
+    samples.length.toLocaleString('en'),
+  );
+  await expect(page.locator('#sample-grid [data-card]')).toHaveCount(
+    Math.min(samples.length, 24),
+  );
+  await expect(page.locator('#sample-grid [data-card-type]')).toHaveText(
+    Array(Math.min(samples.length, 24)).fill('Single Page Application'),
+  );
+  await page.locator('[data-filter-group="sources"] > summary').click();
+  const source = page.locator(
+    'input[data-facet="sources"][value="pnp/spfx-spa-samples"]',
+  );
+  await expect(source.locator('..')).toContainText('SPFx SPA samples');
+  await source.check();
+  await page.reload();
+  await expect(spa).toBeChecked();
+  await expect(source).toBeChecked();
+  await page.getByRole('button', { name: /^SharePoint/ }).click();
+  await expect(page.locator('#results-count strong')).toHaveText(
+    samples.length.toLocaleString('en'),
+  );
+  await page.locator('#sample-grid [data-card-link]').first().click();
+  await expect(page.locator('.detail-badges')).toContainText('Single Page Application');
+  await expect(page.locator('.breadcrumbs')).toContainText('SPFx SPA samples');
+  await expect(page.locator('.detail-actions a').first()).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/pnp\/spfx-spa-samples\/tree\//,
+  );
+  await expect(page.locator('.detail-actions a').nth(1)).toHaveAttribute(
+    'href',
+    /download-partial\/\?url=.*pnp.*spfx-spa-samples/,
+  );
+});
+
 test('pagination and alphabetical sorting are reflected in the URL', async ({
   page,
 }) => {

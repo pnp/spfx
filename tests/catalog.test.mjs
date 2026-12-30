@@ -380,6 +380,39 @@ test('Copilot experience does not imply SharePoint support from the generic prod
   assert.ok(multi.experiences.includes('SharePoint'));
 });
 
+test('SPAs are SharePoint applications, not web parts, ACEs or implicitly cross-host samples', () => {
+  const sample = build(fixture([raw()], {
+    family: 'SPFx SPA samples',
+    manifests: [{
+      path: 'samples/demo/src/app.manifest.json',
+      text: '{"componentType":"SinglePageApplication"}',
+    }],
+  })).samples[0];
+  assert.deepEqual(sample.componentTypes, ['Single Page Application']);
+  assert.deepEqual(sample.experiences, ['SharePoint']);
+  assert.deepEqual(toSummary(sample).componentTypes, ['Single Page Application']);
+});
+
+test('every collected SPA sample reaches the public catalog with its attribution and source links', () => {
+  const repository = 'pnp/spfx-spa-samples';
+  const source = snapshot.sources.find((source) => source.repository === repository);
+  assert.ok(source);
+  const samples = catalog.samples.filter((sample) => sample.repository === repository);
+  assert.ok(samples.length > 0);
+  assert.deepEqual(samples.map((sample) => sample.id).sort(),
+    rawSamples.filter((sample) => sample.gallery.repository === repository).map((sample) => sample.gallery.id).sort());
+  for (const folder of source.folders) {
+    assert.ok(samples.some((sample) => sample.sourceUrl === `https://github.com/${repository}/tree/${source.commit}/${folder}`));
+  }
+  for (const sample of samples) {
+    assert.equal(sample.family, 'SPFx SPA samples');
+    assert.ok(sample.componentTypes.includes('Single Page Application'));
+    assert.ok(sample.experiences.includes('SharePoint'));
+    assert.ok(sample.authors.length > 0);
+    assert.ok(sample.metadataUrl.startsWith(`https://github.com/${repository}/blob/${source.commit}/`));
+  }
+});
+
 test('duplicate names and multi-record metadata yield deterministic collision-free slugs without deduplication', () => {
   const input = fixture([raw({ name: 'Same' }), raw({ name: 'same' }), raw({ name: 'sáme' })]);
   const first = build(input);

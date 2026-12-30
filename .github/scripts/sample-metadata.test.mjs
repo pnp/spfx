@@ -187,6 +187,43 @@ test('ACE and Copilot/reference source families are represented', () => {
   assert.deepEqual(inspect(data).samples[0].gallery.componentTypes, ['Library component']);
 });
 
+test('SPA manifests are classified and their base package verifies the declared SPFx version', () => {
+  const data = snapshot();
+  data.sources[0].family = 'SPFx SPA samples';
+  data.sources[0].manifests[0].text = '{ /* SPA manifest */ "componentType": "SinglePageApplication", }';
+  data.sources[0].packages[0].text = '{"dependencies":{"@microsoft/sp-single-page-application-base":"1.20.0"}}';
+  const result = inspect(data);
+  assert.deepEqual(result.samples[0].gallery.componentTypes, ['Single Page Application']);
+  assert.deepEqual(result.samples[0].gallery.supportedHosts, []);
+  assert.equal(result.report.issues.length, 0);
+  data.sources[0].packages[0].text = '{"dependencies":{"@microsoft/sp-single-page-application-base":"1.25.0-beta.0"}}';
+  assert.ok(inspect(data).report.issues.some((issue) => issue.code === 'version.package-mismatch'));
+  data.sources[0].manifests = [];
+  const fallback = inspect(data);
+  assert.deepEqual(fallback.samples[0].gallery.componentTypes, ['Single Page Application']);
+  assert.ok(fallback.report.issues.some((issue) => issue.code === 'component.unverified'));
+});
+
+test('SPA collection discovers new sample folders without a per-sample allowlist', async () => {
+  const registry = JSON.parse(await readFile(new URL('../../.metadata/sources.json', import.meta.url), 'utf8'));
+  const source = registry.sources.find((source) => source.repository === 'pnp/spfx-spa-samples');
+  assert.ok(source);
+  const entries = (folder) => [
+    { type: 'blob', path: `samples/${folder}/assets/sample.json` },
+    { type: 'blob', path: `samples/${folder}/package.json` },
+    { type: 'blob', path: `samples/${folder}/src/app.manifest.json` },
+  ];
+  const result = selectSourceFiles({ tree: [
+    ...entries('existing-spa'), ...entries('future-spa'),
+    { type: 'blob', path: 'site/public/catalog.json' },
+    { type: 'blob', path: 'templates/assets/sample.json' },
+  ] }, source);
+  assert.deepEqual(result.folders, ['samples/existing-spa', 'samples/future-spa']);
+  assert.equal(result.sampleFiles.length, 2);
+  assert.equal(result.manifests.length, 2);
+  assert.equal(result.packageFiles.length, 2);
+});
+
 test('videos are valid supplementary media while an image preview remains required', () => {
   const value = record();
   value.thumbnails.push({ type: 'video', order: 1, url: 'https://www.youtube.com/watch?v=example', alt: 'Sample walkthrough video' });

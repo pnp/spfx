@@ -87,7 +87,7 @@ are not rewritten to hide their product context.
 
 ## Data flow and quality
 
-The [source registry](./.metadata/sources.json) configures the five upstream
+The [source registry](./.metadata/sources.json) configures the upstream
 repositories. [Collection](./.github/scripts/collect-samples.mjs) pins each
 revision and reads original metadata/package/component manifests. It does not
 import merged feeds that would duplicate extensions.
@@ -98,6 +98,7 @@ import merged feeds that would duplicate extensions.
 | Extensions               | [pnp/sp-dev-fx-extensions](https://github.com/pnp/sp-dev-fx-extensions)         |
 | Copilot components       | [pnp/spfx-copilot-components](https://github.com/pnp/spfx-copilot-components)   |
 | Reference scenarios      | [pnp/spfx-reference-scenarios](https://github.com/pnp/spfx-reference-scenarios) |
+| SPFx SPA samples         | [pnp/spfx-spa-samples](https://github.com/pnp/spfx-spa-samples)                 |
 | Adaptive Card Extensions | [pnp/sp-dev-fx-aces](https://github.com/pnp/sp-dev-fx-aces)                     |
 
 1. `npm run samples:refresh` updates local `.metadata/samples.json` and the audit.
@@ -161,6 +162,13 @@ saved collections, themes, source actions, fallbacks and accessibility.
 For an on-demand refresh, open **Actions -> Refresh and publish gallery -> Run
 workflow** and select `main`. Daily refresh remains scheduled for 04:17 UTC;
 GitHub schedules are best-effort.
+
+Each refresh discovers all sample folders in every registered repository.
+There is no per-sample allowlist or manual gallery registration.
+New samples need valid `assets/sample.json` metadata;
+incomplete collection or new metadata errors block publishing rather than
+silently dropping records. An on-demand refresh picks up upstream additions
+without a central-repository code change.
 
 ## Tracking and credits
 

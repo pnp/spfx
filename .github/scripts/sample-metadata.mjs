@@ -145,7 +145,7 @@ export function auditSnapshot(snapshot, { now = new Date() } = {}) {
         continue;
       }
       const dependencies = { ...data.dependencies, ...data.devDependencies };
-      const versions = Object.entries(dependencies).filter(([key]) => /^@microsoft\/sp-(core-library|webpart-base|extension-base|adaptive-card-extension-base|copilot)/.test(key))
+      const versions = Object.entries(dependencies).filter(([key]) => /^@microsoft\/sp-(core-library|webpart-base|extension-base|adaptive-card-extension-base|single-page-application-base|copilot)/.test(key))
         .map(([, value]) => value).filter((value) => typeof value === 'string');
       const folder = folderOf(document.path);
       packageVersions.set(folder, unique([...(packageVersions.get(folder) ?? []), ...versions]));
@@ -162,6 +162,7 @@ export function auditSnapshot(snapshot, { now = new Date() } = {}) {
       const folder = folderOf(document.path);
       const types = components.get(folder) ?? [];
       if (data.componentType === 'WebPart') types.push('Web part');
+      else if (data.componentType === 'SinglePageApplication') types.push('Single Page Application');
       else if (data.componentType === 'AdaptiveCardExtension') types.push('Adaptive Card Extension');
       else if (data.componentType === 'CopilotComponent') types.push('Copilot component');
       else if (data.componentType === 'Library') types.push('Library component');
@@ -298,7 +299,9 @@ export function auditSnapshot(snapshot, { now = new Date() } = {}) {
         if (source.family === 'Copilot components') componentTypes = unique([...componentTypes, 'Copilot component']);
         if (source.family === 'Reference scenarios') componentTypes = unique([...componentTypes, 'Reference scenario']);
         if (!componentTypes.length) {
-          componentTypes = [source.family === 'Extensions' ? 'Extension (unclassified)' : source.family === 'Web parts' ? 'Web part' : 'Adaptive Card Extension'];
+          componentTypes = [source.family === 'Extensions' ? 'Extension (unclassified)'
+            : source.family === 'Web parts' ? 'Web part'
+            : source.family === 'SPFx SPA samples' ? 'Single Page Application' : 'Adaptive Card Extension'];
           issue(context, 'warning', 'component.unverified', 'gallery.componentTypes', 'Repository-family fallback used; no classifiable component manifest found.');
         }
         if (componentTypes.includes('Extension (unclassified)')) issue(context, 'warning', 'component.unclassified', 'gallery.componentTypes', 'Extension subtype requires source metadata/manifest correction.');

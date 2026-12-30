@@ -28,6 +28,11 @@
       "family": "Reference scenarios"
     },
     {
+      "repository": "pnp/spfx-spa-samples",
+      "roots": ["samples"],
+      "family": "SPFx SPA samples"
+    },
+    {
       "repository": "pnp/sp-dev-fx-aces",
       "roots": ["samples", "scenarios"],
       "family": "Adaptive Card Extensions",

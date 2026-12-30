@@ -240,3 +240,20 @@ test('the complete generated index discovers all records, sources and special ve
   assert.equal(result.facets.versions.find((facet) => facet.value === 'Unknown')?.count ?? 0, unknown);
   assert.equal(result.facets.versions.find((facet) => facet.value === 'Not applicable')?.count ?? 0, notApplicable);
 });
+
+test('all SPA records are searchable and filterable by component, source and SharePoint experience', () => {
+  const repository = 'pnp/spfx-spa-samples';
+  const expected = generated.samples.filter((sample) => sample.repository === repository);
+  assert.ok(expected.length > 0);
+  const selection = state({
+    q: 'SPFx SPA samples', types: ['Single Page Application'],
+    experiences: ['SharePoint'], sources: [repository],
+  });
+  const result = discover(generated.samples, readDiscoveryState(toSearchParams(selection).toString()), emptySaved);
+  assert.equal(result.total, expected.length);
+  assert.equal(result.facets.types.find((facet) => facet.value === 'Single Page Application')?.count, expected.length);
+  assert.equal(result.facets.sources.find((facet) => facet.value === repository)?.label, 'SPFx SPA samples');
+  const found = Array.from({ length: result.pageCount }, (_, index) =>
+    discover(generated.samples, { ...selection, page: index + 1 }, emptySaved).samples).flat();
+  assert.deepEqual(found.map((sample) => sample.id).sort(), expected.map((sample) => sample.id).sort());
+});

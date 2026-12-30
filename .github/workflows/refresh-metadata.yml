@@ -58,7 +58,7 @@ jobs:
       - name: Use the supported npm peer resolver
         run: npm install --global npm@11.21.1
       - run: npm ci --no-fund
-      - name: Collect all source repositories
+      - name: Collect all registered source repositories
         run: npm run samples:collect
         env:
           GH_TOKEN: ${{ github.token }}

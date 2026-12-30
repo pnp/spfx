@@ -1,17 +1,18 @@
 # SPFx sample metadata quality report
 
-Collected: 2026-12-18T10:34:54.574Z. Audited: 2026-12-18T11:26:47.227Z.
+Collected: 2026-12-30T14:03:38.021Z. Audited: 2026-12-30T14:06:01.592Z.
 
 This is a metadata/content audit, not a sample build or a visual review. Older SPFx versions are not defects.
 Errors and warnings are retained; parseable records are not silently discarded or deduplicated.
 
 | Repository | Commit | Folders | Metadata files | Records | Missing metadata | Errors | Warnings |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| pnp/sp-dev-fx-webparts | e0c3c89749c7fb11a3b4f43380c7cbe9fc4db661 | 483 | 483 | 503 | 0 | 34 | 618 |
+| pnp/sp-dev-fx-webparts | 49f9afbd2ea6a91613913352147c4ecb761c22bc | 483 | 483 | 503 | 0 | 34 | 618 |
 | pnp/sp-dev-fx-extensions | 2b328e1bea93bbfea29fadb35c97d3df397feeda | 148 | 147 | 147 | 0 | 6 | 282 |
-| pnp/spfx-copilot-components | 9bd22afd1d040dd49058c0e501651cfd28748758 | 56 | 56 | 56 | 0 | 0 | 0 |
+| pnp/spfx-copilot-components | 4deed1b842794192e30d9f8567bd6ec2f3a4adb2 | 58 | 58 | 58 | 0 | 0 | 0 |
 | pnp/spfx-reference-scenarios | 746c2fcb69cec30e7a9182ed7dd99c09bb02a83f | 21 | 21 | 21 | 0 | 2 | 14 |
-| pnp/sp-dev-fx-aces | 1ff6c57daacd1c8b78bc4a5a79ddab9342585ef6 | 86 | 84 | 84 | 1 | 67 | 197 |
+| pnp/spfx-spa-samples | eb65c005ecb4621a4fe48e02541cb4fee8ba5334 | 5 | 5 | 5 | 0 | 0 | 0 |
+| pnp/sp-dev-fx-aces | d668ef91f0e6a8885c52975dd2247750b2191750 | 87 | 86 | 86 | 0 | 0 | 198 |
 
 ## Reviewed coverage exclusions
 
@@ -24,24 +25,18 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 
 | Severity | Rule | Count |
 | --- | --- | ---: |
-| error | array.invalid | 2 |
-| error | asset.case-mismatch | 1 |
-| error | asset.missing | 36 |
-| error | date.order | 1 |
-| error | metadata.missing | 1 |
+| error | asset.missing | 34 |
 | error | preview.missing | 7 |
-| error | url.source-mismatch | 1 |
-| error | version.invalid | 1 |
-| error | version.package-mismatch | 59 |
-| warning | author.account-format | 1 |
+| error | version.package-mismatch | 1 |
 | warning | component.unclassified | 4 |
 | warning | component.unverified | 25 |
-| warning | download.missing | 241 |
+| warning | download.missing | 243 |
 | warning | metadata.duplicate-key | 18 |
 | warning | metadata.location | 3 |
-| warning | name.duplicate | 3 |
+| warning | name.duplicate | 2 |
 | warning | preview.alt-generic | 590 |
 | warning | preview.duplicate-order | 38 |
+| warning | reference.text-missing | 1 |
 | warning | technology.missing | 7 |
 | warning | text.whitespace | 6 |
 | warning | url.duplicate | 20 |
@@ -53,23 +48,25 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 
 ### family
 
-- Adaptive Card Extensions: 84
-- Copilot components: 56
+- Adaptive Card Extensions: 86
+- Copilot components: 58
 - Extensions: 147
 - Reference scenarios: 21
+- SPFx SPA samples: 5
 - Web parts: 503
 
 ### componentTypes
 
-- Adaptive Card Extension: 105
+- Adaptive Card Extension: 107
 - Application customizer: 75
-- Copilot component: 56
+- Copilot component: 58
 - Extension (unclassified): 4
 - Field customizer: 15
 - Form customizer: 5
 - Library component: 4
 - ListView command set: 56
 - Reference scenario: 21
+- Single Page Application: 5
 - Teams tab: 238
 - Web part: 519
 
@@ -80,14 +77,14 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 - jQuery: 7
 - Knockout: 3
 - Other: 2
-- React: 708
-- TypeScript: 23
+- React: 715
+- TypeScript: 25
 - Vue.js: 2
 
 ### products
 
 - AzureAD: 5
-- Copilot: 25
+- Copilot: 27
 - Get Subscriptions: 1
 - Microsoft Copilot: 31
 - Microsoft Graph: 9
@@ -95,18 +92,18 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 - Microsoft Teams: 16
 - Office: 14
 - Power Virtual Agents: 1
-- SharePoint: 810
+- SharePoint: 819
 - SharePoint Online: 1
 - Subscriptions: 1
 - Teams: 8
 - Update Subscriptions: 1
-- Viva: 103
+- Viva: 105
 - WebHooks: 1
 
 ### framework
 
 - Bot Framework: 2
-- SharePoint Framework: 809
+- SharePoint Framework: 818
 
 ### spfxVersionGroup
 
@@ -123,36 +120,34 @@ Excluded folders remain in the candidate folder counts; no source metadata recor
 - 1.10: 66
 - 1.11: 40
 - 1.12: 27
-- 1.13: 47
-- 1.14: 28
-- 1.15: 31
-- 1.16: 34
-- 1.17: 22
-- 1.18: 39
-- 1.19: 6
-- 1.20: 87
-- 1.21: 89
+- 1.13: 30
+- 1.14: 23
+- 1.15: 25
+- 1.16: 23
+- 1.17: 21
+- 1.18: 32
+- 1.19: 5
+- 1.20: 83
+- 1.21: 87
 - 1.22: 23
-- 1.23: 30
-- 1.24: 66
+- 1.23: 87
+- 1.24: 68
+- 1.25: 5
 
 ## Link verification boundary
 
 HTTPS syntax plus exact, case-sensitive repository-tree asset existence/size. No external HTTP reachability or image decoding checks.
-Verified repository asset references: 1969.
-Unique external URLs not probed: 214. See [machine report](./quality-report.json).
+Verified repository asset references: 2015.
+Unique external URLs not probed: 234. See [machine report](./quality-report.json).
 
 ## Remediation backlog
 
 | Severity | Repository / metadata path | Record | Field | Rule | Detail |
 | --- | --- | ---: | --- | --- | --- |
 | warning | pnp/sp-dev-fx-aces/samples/ace-cardgallery/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ace-cardgallery/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-CardComposition/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-CardComposition/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-CardComposition/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-Graph-UpcomingEvents/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-Graph-UpcomingEvents/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-Graph-UpcomingEvents/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-HelpDesk/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-HelpDesk/assets/sample.json | 0 | metadata.SPFX-VERSION | version.patch-unspecified | Legacy major.minor version accepted for filtering; supply a patch version for reproducibility. |
@@ -165,33 +160,25 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-HTML-QuickView/assets/sample.json | 0 | metadata.CLIENT-SIDE-DEV | technology.missing | Technology filter metadata is missing. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-HTML-QuickView/assets/sample.json | 0 | metadata.SPFX-VERSION | version.patch-unspecified | Legacy major.minor version accepted for filtering; supply a patch version for reproducibility. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-HTML-React-QuickView/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-HTML-React-QuickView/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-HTML-React-QuickView/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-MonitorSecurity/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-MonitorSecurity/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-MonitorSecurity/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-Multiple-Forms-Apps/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-Multiple-Forms-Apps/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-Multiple-Forms-Apps/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-My-OneDrive-Info/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-My-OneDrive-Info/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-My-OneDrive-Info/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-OneDriveCarousel/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-OneDriveCarousel/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-PeopleSearch/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-PeopleSearch/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-PeopleSearch/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-ShareGraphClient/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-ShareGraphClient/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.15.0-rc.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-ShareGraphClient/assets/sample.json | 0 | metadata.SPFX-VERSION | version.range | Package ranges cannot prove the installed SPFx version. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-ShareGraphClient/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-ShareGraphClient/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-ShareGraphClient/assets/sample.json | 0 | thumbnails[1].order | preview.duplicate-order | Preview order is duplicated. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-SharePoint-CRUD/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-SharePoint-CRUD/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-SharePoint-CRUD/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-StatusMessage/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/BasicCard-StatusMessage/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-StatusMessage/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-StatusMessage/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/BasicCard-StatusMessage/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
@@ -209,94 +196,64 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-DataVisualizationOptions/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-DataVisualizationOptions/assets/sample.json | 0 | thumbnails[2].order | preview.duplicate-order | Preview order is duplicated. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-FilesByContentType/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ChartCard-FilesByContentType/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-FilesByContentType/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-FilesByContentType/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-FilesByContentType/assets/sample.json | 0 | thumbnails[1].order | preview.duplicate-order | Preview order is duplicated. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-PageCreation/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ChartCard-PageCreation/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-Plan-Tracker/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/ChartCard-ThreeSeries/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ChartCard-ThreeSeries/assets/sample.json | 0 | metadata.SPFX-VERSION | version.invalid | Expected an SPFx version, optionally with prerelease/build suffix. |
 | warning | pnp/sp-dev-fx-aces/samples/design-card/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/design-card/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/GenericCard-Graph-UserManager/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/GenericCard-Graph-UserManager/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-At-a-glance/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-At-a-glance/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-BookingSpaces/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-BookingSpaces/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-BookingSpaces/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-DynamicContentCard/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-DynamicContentCard/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-DynamicContentCard/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HideACE/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-HideACE/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HideACE/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-OfficeLocator/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-OfficeLocator/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-OfficeLocator/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-OfficeLocator/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-FAQs/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-FAQs/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-FAQs/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-FAQs/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-FAQs/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Search-FAQs/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Search-FAQs/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.20.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Service-Health/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Service-Health/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Service-Health/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Service-Health/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Service-Health/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Stock-Price-Chart/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Stock-Price-Chart/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HTML-React-Stock-Price-Chart/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-HybridWork-Checkin/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-HybridWork-Checkin/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Internships/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-Internships/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Internships/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-LibraryLoans/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-LibraryLoans/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
-| warning | pnp/sp-dev-fx-aces/samples/ImageCard-LibraryLoans/assets/sample.json | 0 | name | name.duplicate | Also used by pnp/sp-dev-fx-aces/samples/ImageCard-Internships/assets/sample.json#0; records remain namespaced, not silently deduplicated. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-LibraryLoans/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-MostLikedPages/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-MostLikedPages/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-MostLikedPages/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-my-recent-files/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-my-recent-files/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-my-recent-files/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-MyLocation/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-MyLocation/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-MyLocation/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-OfficeLocations/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-OfficeLocations/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-OneDriveCarousel/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-OneDriveCarousel/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-OneDriveCarousel/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-PromotePages/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-PromotePages/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-PromotePages/assets/sample.json | 0 | thumbnails[0].url | asset.missing | Asset not found in collected repository tree: samples/ImageCard-PropotePage/assets/card-preview.png |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-PublicHolidays/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-PublicHolidays/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Rss/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-Rss/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Rss/assets/sample.json | 0 | shortDescription | text.whitespace | Trim leading and trailing whitespace. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Rss/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-sales-orders/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-sales-orders/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-sales-orders/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-sales-orders/assets/sample.json | 0 | thumbnails[0].url | asset.case-mismatch | Filename casing differs from samples/ImageCard-sales-orders/assets/SalesOrders.png. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-sales-orders/assets/sample.json | 0 | url | url.source-mismatch | Expected the sample directory in pnp/sp-dev-fx-aces: samples/ImageCard-sales-orders |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Scholarships/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-Scholarships/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Scholarships/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-TodaysLunch/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-TodaysLunch/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-TodaysLunch/assets/sample.json | 0 | thumbnails[0].url | asset.missing | Asset not found in collected repository tree: samples/ImaceCard-TodaysLunch/assets/preview.gif |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Tuitions/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-Tuitions/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Tuitions/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Weather/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-Weather/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
@@ -305,9 +262,7 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-WorldClock/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-WorldClock/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/ImageCard-WorldClock/assets/sample.json | 0 | thumbnails[1].order | preview.duplicate-order | Preview order is duplicated. |
-| error | pnp/sp-dev-fx-aces/samples/ImageCard-WorldClock/assets/sample.json | 0 | updateDateTime | date.order | Update date is earlier than creation date. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-Generic-NewItem/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/InputCard-Generic-NewItem/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-Generic-NewItem/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-PeopleSearch/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-PeopleSearch/assets/sample.json | 0 | metadata.SPFX-VERSION | version.patch-unspecified | Legacy major.minor version accepted for filtering; supply a patch version for reproducibility. |
@@ -323,18 +278,15 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-Start-Chat/assets/sample.json | 0 | metadata.SPFX-VERSION | version.patch-unspecified | Legacy major.minor version accepted for filtering; supply a patch version for reproducibility. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-Start-Chat/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-StatusMessage/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/InputCard-StatusMessage/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/InputCard-StatusMessage/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-ChatGPTDailyInsights/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-ChatGPTDailyInsights/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-ChatGPTDailyInsights/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-ChatGPTDailyInsights/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
+| warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Copilot-Prompt-Tips/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Covid-Indicator/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Covid-Indicator/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-CreateTeam/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-CreateTeam/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Dynamic-Announcements/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Dynamic-Announcements/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-EmailSummary/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-EmailSummary/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-EmailSummary/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
@@ -344,46 +296,32 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-FlightTracker/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-FlightTracker/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Follow-Documents/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Follow-Documents/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-FootballStats/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-FootballStats/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-FootballStats/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Graph-JoinNewTeams/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Graph-JoinNewTeams/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Graph-JoinNewTeams/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Graph-UnreadEmails/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Graph-UnreadEmails/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Graph-UnreadEmails/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-ManageTeam/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-ManageTeam/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-my-calendar-plan/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-my-calendar-plan/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.14.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-my-calendar-plan/assets/sample.json | 0 | metadata.SPFX-VERSION | version.range | Package ranges cannot prove the installed SPFx version. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-my-calendar-plan/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-My-M365-Groups/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-My-M365-Groups/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-My-Notifications/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-My-Notifications/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-MyEmails/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-MyEmails/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-MyEmails/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-MyShifts/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-MyShifts/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-MyShifts/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-NewsFeed | - | $ | metadata.missing | Sample folder has no sample.json; it cannot appear in the gallery yet. |
+| warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-NewsFeed/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-PeopleDetails/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-PeopleDetails/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-PeopleDetails/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-PlannerTasks/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-PlannerTasks/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.13.0-beta.20. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-RecentFiles/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-RecentFiles/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-RecentFiles/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Search/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Search/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Search/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Service-Health/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-Service-Health/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-SkillsOverview/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-SkillsOverview/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-SkillsOverview/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
@@ -391,24 +329,18 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-SkillsOverview/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-SkillsOverview/assets/sample.json | 0 | thumbnails[2].order | preview.duplicate-order | Preview order is duplicated. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-StockBitcoinFeed/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-StockBitcoinFeed/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-TfL-Status/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-TfL-Status/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-WordOfTheDay/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-WordOfTheDay/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-WordOfTheDay/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-WorkIQ-TodaySummary/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/samples/PrimaryTextCard-WorkIQ-TodaySummary/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/SearchCard-SamplesGallerySearch/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/samples/SearchCard-SamplesGallerySearch/assets/sample.json | 0 | metadata.SPFX-VERSION | version.package-mismatch | Package dependencies declare 1.23.0. |
 | warning | pnp/sp-dev-fx-aces/samples/SearchCard-SamplesGallerySearch/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/samples/SearchCard-SamplesGallerySearch/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/scenarios/ace-data-api-builder/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-aces/scenarios/ace-lob/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/scenarios/ace-lob/assets/sample.json | 0 | longDescription | array.invalid | Expected an array of non-empty strings. |
 | warning | pnp/sp-dev-fx-aces/scenarios/ace-lob/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-aces/scenarios/ace-microsoftgraph/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
-| error | pnp/sp-dev-fx-aces/scenarios/ace-microsoftgraph/assets/sample.json | 0 | longDescription | array.invalid | Expected an array of non-empty strings. |
 | warning | pnp/sp-dev-fx-aces/scenarios/ace-microsoftgraph/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-extensions/samples/jquery-application-toastr/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
 | warning | pnp/sp-dev-fx-extensions/samples/jquery-field-itemorder/assets/sample.json | 0 | downloadUrl | download.missing | No download link; derive one explicitly in the future gallery. |
@@ -935,7 +867,7 @@ Unique external URLs not probed: 214. See [machine report](./quality-report.json
 | warning | pnp/sp-dev-fx-webparts/samples/react-employees-onboarding/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-employees-onboarding/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-employees-onboarding/assets/sample.json | 0 | thumbnails[3].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
-| warning | pnp/sp-dev-fx-webparts/samples/react-engage-hub/assets/sample.json | 0 | authors[1].gitHubAccount | author.account-format | Check the GitHub account format. |
+| warning | pnp/sp-dev-fx-webparts/samples/react-engage-hub/assets/sample.json | 0 | references[0].description | reference.text-missing | Reference text is missing. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-engage-hub/assets/sample.json | 0 | thumbnails[0].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-engage-hub/assets/sample.json | 0 | thumbnails[1].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |
 | warning | pnp/sp-dev-fx-webparts/samples/react-engage-hub/assets/sample.json | 0 | thumbnails[2].alt | preview.alt-generic | Replace generic alt text with a description of the sample. |

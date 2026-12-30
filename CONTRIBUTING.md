@@ -18,11 +18,18 @@ sample metadata belong in their original repositories:
 | Extensions and form customizers | [pnp/sp-dev-fx-extensions](https://github.com/pnp/sp-dev-fx-extensions)         |
 | Copilot components              | [pnp/spfx-copilot-components](https://github.com/pnp/spfx-copilot-components)   |
 | Connected reference solutions   | [pnp/spfx-reference-scenarios](https://github.com/pnp/spfx-reference-scenarios) |
+| SPFx SPA samples                | [pnp/spfx-spa-samples](https://github.com/pnp/spfx-spa-samples)                 |
 | Adaptive Card Extensions        | [pnp/sp-dev-fx-aces](https://github.com/pnp/sp-dev-fx-aces)                     |
 
 Follow the contribution guidance in the relevant source repository. Use its
 actual package dependencies, README, authorship and existing media to validate
 metadata. Do not copy sample projects into this central repository.
+
+New samples with valid `assets/sample.json` metadata in any registered source
+repository are discovered automatically by the daily refresh. Every refresh
+discovers all current sample folders, regardless of component type. Follow the
+source repository's contribution checks. No separate per-sample gallery entry
+is needed here.
 
 For gallery design, search, filters, accessibility, catalog processing or
 documentation improvements, open an issue or pull request **here**.
