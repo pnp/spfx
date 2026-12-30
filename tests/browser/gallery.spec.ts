@@ -129,6 +129,18 @@ test('SPFx SPA samples are discoverable by type and source with working detail p
     (sample) => sample.repository === 'pnp/spfx-spa-samples',
   );
   expect(samples.length).toBeGreaterThan(0);
+  // Simulate a cached pre-refresh index at the unversioned URL.
+  await page.route('**/search-index.json', (route) =>
+    route.fulfill({
+      json: {
+        schemaVersion: 1,
+        generatedAt: catalog.generatedAt,
+        samples: catalog.samples.filter(
+          (sample) => sample.repository !== 'pnp/spfx-spa-samples',
+        ),
+      },
+    }),
+  );
   await page.goto('./');
   if (isMobile) await page.locator('.filter-drawer > summary').click();
   const spa = page.locator(

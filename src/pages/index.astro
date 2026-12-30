@@ -52,7 +52,7 @@ const count = (experience: string) => catalog.facets.experiences.find((facet: Fa
       <span><strong data-stat="sources">{catalog.sources.length.toLocaleString('en')}</strong> repositories</span>
     </div>
   </section>
-  <section class="explorer container" id="explore" aria-label="Explore Microsoft 365 samples" data-explorer data-index-url={sitePath('/search-index.json')}>
+  <section class="explorer container" id="explore" aria-label="Explore Microsoft 365 samples" data-explorer data-index-url={`${sitePath('/search-index.json')}?v=${encodeURIComponent(catalog.generatedAt)}`}>
     <div class="experience-tabs" role="group" aria-label="Filter by experience">
       <button type="button" data-experience="" aria-pressed="true" disabled><span>All experiences</span><span class="tab-count">{catalog.totals.samples}</span></button>
       {experiences.map((experience) => <button type="button" data-experience={experience} aria-pressed="false" disabled><span>{experience}</span><span class="tab-count">{count(experience)}</span></button>)}

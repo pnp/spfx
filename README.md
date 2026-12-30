@@ -106,6 +106,9 @@ import merged feeds that would duplicate extensions.
    index and cached primary screenshot previews.
 3. Astro generates the gallery and every sample's static detail page.
 
+The browser discovery index URL is versioned with each generated catalog so
+returning visitors do not reuse an older cached index after a refresh.
+
 Generated snapshots, public catalog files, previews and build output are ignored
 by Git. The refresh workflow recreates them from source.
 
